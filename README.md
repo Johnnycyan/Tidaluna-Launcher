@@ -30,7 +30,7 @@ Working on it...
 ## How It Works
 
 1. Finds your TIDAL installation
-2. Downloads the latest [TidaLuna release](https://github.com/Inrixia/TidaLuna/releases/latest) (`luna.zip`)
+2. Downloads the newest [TidaLuna release](https://github.com/Inrixia/TidaLuna/releases) (`luna.zip`), including prereleases
 3. Backs up `app.asar` → `original.asar` in TIDAL's resources directory
 4. Extracts `luna.zip` into a `resources/app/` folder
 5. Launches TIDAL with TidaLuna active

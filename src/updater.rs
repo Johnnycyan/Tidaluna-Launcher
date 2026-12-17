@@ -57,7 +57,7 @@ pub async fn download_luna() -> Option<()> {
 
     // Get the latest release manifest from GitHub.
     println!("[TidaLuna Launcher] Checking for updates...");
-    let response = ureq::get(constants::RELEASE_URL)
+    let response = ureq::get(constants::RELEASES_URL)
         .header("User-Agent", USER_AGENT)
         .call();
 
@@ -95,7 +95,16 @@ pub async fn download_luna() -> Option<()> {
             return None;
         }
     };
-    let object: &HashMap<_, _> = json.get()?;
+    // Take the newest published release, prerelease or not.
+    let releases: &Vec<JsonValue> = json.get()?;
+    let Some(object) = releases.iter().find_map(|release| {
+        let release: &HashMap<_, _> = release.get()?;
+        let is_draft = matches!(release.get("draft"), Some(JsonValue::Boolean(true)));
+        (!is_draft).then_some(release)
+    }) else {
+        eprintln!("[TidaLuna Launcher] No published release found on GitHub.");
+        return None;
+    };
 
     let tag_name: &String = object.get("tag_name")?.get()?;
     let name: &String = object.get("name")?.get()?;

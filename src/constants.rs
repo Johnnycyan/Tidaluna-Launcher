@@ -1,4 +1,5 @@
-pub static RELEASE_URL: &str = "https://api.github.com/repos/Inrixia/TidaLuna/releases/latest";
+// The release list, newest first. `/releases/latest` is not used because it skips prereleases.
+pub static RELEASES_URL: &str = "https://api.github.com/repos/Inrixia/TidaLuna/releases?per_page=10";
 pub static LUNA_ZIP_FILENAME: &str = "luna.zip";
 pub static RELEASE_INFO_FILE: &str = "release.json";
 
